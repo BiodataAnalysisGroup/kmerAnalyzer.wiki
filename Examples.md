@@ -33,7 +33,7 @@ As you can see, inside the folder there are two CSV files and one subfolder.
 3. The name of the subfolder is the name of the input file, without of course the `.fasta` suffix. If we open this folder:
 
 <p align="center">
-  <img width="808" height="536" src="pictures/output_figure_2.png">
+  <img width="768" height="525" src="pictures/output_figure_2.png">
 </p>
 
 We can see that there are three CSV files inside:
