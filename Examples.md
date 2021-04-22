@@ -13,7 +13,7 @@ The input is placed inside `data` directory and it should be a **single** fasta 
 The total output of the project lies inside `Output folder`. 
 
 <p align="center">
-  <img width="1156" height="556" src="pictures/input_figure.png">
+  <img width="1156" height="556" src="pictures/output_figure.png">
 </p>
 
 As you can see, inside the folder there are two CSV files and one subfolder.
