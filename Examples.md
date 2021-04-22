@@ -57,7 +57,7 @@ This version of kmerAnalyzer contains two important parameters: `kmax` and `eval
 1. `kmax`: Refers to the maximun k-value, up to which we want to examine k-mers. For example, if we set `kmax = 20` and `eval_factor = 1`, the output of the example `fasta` file may look like:
 
 <p align="center">
-  <img width="686" height="459" src="pictures/output_20.png">
+  <img width="459" height="686" src="pictures/output_20.png">
 </p>
 
 If we increase kmax value to `kmax = 30`:
