@@ -48,4 +48,34 @@ We can see that there are three CSV files inside:
 
 ## Parameters
 
-This version of kmerAnalyzer contains two important parameters: `kmax` and `eval_factor`.
+This version of kmerAnalyzer contains two important parameters: `kmax` and `eval_factor`. The user might want to specify his/her own parameters before executing the framework. In this version of kmerAnalyzer, this can be only accomplished inside `featureExtraction.py` script, in **lines 21-22**:
+
+<p align="center">
+  <img width="1166" height="622" src="pictures/params_image.png">
+</p>
+
+1. `kmax`: Refers to the maximun k-value, up to which we want to examine k-mers. For example, if we set `kmax = 20` and `eval_factor = 1`, the output of the example `fasta` file may look like:
+
+<p align="center">
+  <img width="686" height="459" src="pictures/output_20.png">
+</p>
+
+If we increase kmax value to `kmax = 30`:
+
+<p align="center">
+  <img width="563" height="783" src="pictures/output_30.png">
+</p>
+
+2. `eval_factor`: This parameter determines the strictness in the assessment of kmers of each length. Intuitively, as `eval_factor` increases, the assessment of k-mers becomes more strict and we end up having fewer long k-mers that appear more times and many k-mers of shorter lengths that have been pruned during the process. Recommended values for `eval_factor` lie inside the interval [1,2]. For optimal results, it's highly recommended to select a value between [1.2, 1.5]. At any case, for values lower than 1, the application won't run properly.
+
+For example, if we keep `kmax = 30` but set `eval_factor = 1.3`, the extracted k-mers are:
+
+<p align="center">
+  <img width="430" height="660" src="pictures/output_eval_13.png">
+</p>
+
+And, also, a message is printed in our console:
+
+~~~
+For eval\_factor = 1.3, no k-mers of k = 14 were found. To examine higher k-values, you should probably assign a lower value to eval\_factor
+~~~
