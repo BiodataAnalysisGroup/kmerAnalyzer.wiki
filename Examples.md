@@ -77,5 +77,5 @@ For example, if we keep `kmax = 30` but set `eval_factor = 1.3`, the extracted k
 And, also, a message is printed in our console:
 
 ~~~
-For eval\_factor = 1.3, no k-mers of k = 14 were found. To examine higher k-values, you should probably assign a lower value to eval\_factor
+For eval_factor = 1.3, no k-mers of k = 14 were found. To examine higher k-values, you should probably assign a lower value to eval_factor
 ~~~
