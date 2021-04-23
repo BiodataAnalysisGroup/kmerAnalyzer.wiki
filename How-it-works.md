@@ -43,5 +43,5 @@ is less than the score of the parent
 then the particular child is cut off the tree. Once a node is removed, it cannot be reconstructed, and the related k-mer stops being investigated in the data set.
 
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < evaluation_{u} \Rightarrow v is removed from T" title="\normalsize if evaluation_{v} < evaluation_{u} \Rightarrow v is removed from T" /> 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < evaluation_{u} \Rightarrow v is removed from T"/> 
 </p>
