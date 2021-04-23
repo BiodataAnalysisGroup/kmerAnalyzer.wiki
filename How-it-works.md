@@ -7,7 +7,7 @@ At the beginning of the construction of an evaluation tree, a complete tree is b
 
 <img src="https://render.githubusercontent.com/render/math?math=e^{i \pi} = -1">
 
-<img src="https://latex.codecogs.com/svg.latex?\Large&space; u,v \in X" title="u,v \in X" />
+<img src="https://latex.codecogs.com/svg.latex?\Large&space; u,v \in X" title="\normalsize u,v \in X" />
 
 The final tree that is being generated contains all k-mers that were identified by the algorithm. The root of the tree is an empty node (meaning that it doesn’t have an associated nucleotide to it), while every other node has a maximum of four children (corresponding to the four nucleotides that can be found).
 
