@@ -58,6 +58,6 @@ The score for a particular node `n` with a depth `k`, is calculated as:
 where <img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{kmer}"/> represents the probability of finding the specific k-mer, constructed by the path root to node in the dataset, and <img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{uni}"/> is the probability of finding the specific k-mer assuming that all the other k-mers follow the uniform distribution. Given the latter, we have that for the fixed depth `k`:
 
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{uni} = {{\frac{1}{4}}^{k}"/> 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{uni} = {({\frac{1}{4})}^{k}"/> 
 </p>
 
