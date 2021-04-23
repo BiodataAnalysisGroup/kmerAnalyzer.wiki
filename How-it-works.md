@@ -37,7 +37,7 @@ For every node that is added to the tree, an evaluation score is assigned to the
 
 ### Pruning phase
 The pruning phase takes place at the end of the training process, when all sequences have been examined, During this process, k-mers - of fixed length, specified by the k-value that is being examined - are being re-evaluated, based on their total counts and length. If the evaluation score of a child node 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; v" title="\small v" /> 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; v" title="\normalsize v" /> 
 is less than the score of the parent 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; u" title="\small u" /> 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; u" title="\normalsize u" /> 
 then the particular child is cut off the tree. Once a node is removed, it cannot be reconstructed, and the related k-mer stops being investigated in the data set.
