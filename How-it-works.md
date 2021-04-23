@@ -4,25 +4,25 @@
 In order to investigate multiple values of the k parameter and identify a useful set of k-mers that are representative of the input data, our proposed algorithm is based on evaluation trees. Evaluation trees are generic, non-binary trees; in our case, each node corresponds to a single nucleotide and the full path from root to leaf corresponds to a single k-mer that has been located. 
 
 At the beginning of the construction of an evaluation tree, a complete tree is being produced until a depth of four. The main idea of the algorithm is that, for every new k value that is being investigated, new depth nodes are added to the tree that correspond to the k-mers within the dataset, and the procedure is divided into two parts, training and pruning. During the training phase, every node, that corresponds to a k-mer that has been found, is added to the tree and an evaluation method is applied in order to get a metric of how representative each node (and consequently each k-mer) is for the whole data set. During the pruning phase, k-mers with small evaluation scores are being cut off the tree. Taking all these into account, we define a tree structure 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; T" title="\small T" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; T"/> 
 as a pair 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; V,E" title="\small V,E" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; V,E" /> 
 where 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; V" title="\small V" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; V"/> 
 corresponds to a set of nodes and 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; E" title="\small E" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; E"/> 
 corresponds to a set of edges. Consequently, 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; E" title="\small E" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; E"/> 
 is subset of 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; V" title="\small V" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; V"/> 
 meaning that 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; E=(u,v)" title="\small E=(u,v)" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; E=(u,v)"/> 
 , where 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; u,v \in V" title="\small u,v \in V" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; u,v \in V"/> 
 ; 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; u" title="\small u" /> 
+<img src="https://latex.codecogs.com/svg.latex?\small&space; u"/> 
 is defined as a parent and 
-`<img src="https://latex.codecogs.com/svg.latex?\small&space; v" title="\small v" /> 
+`<img src="https://latex.codecogs.com/svg.latex?\small&space; v"/> 
 is a child node.
 
 The final tree that is being generated contains all k-mers that were identified by the algorithm. The root of the tree is an empty node (meaning that it doesn’t have an associated nucleotide to it), while every other node has a maximum of four children (corresponding to the four nucleotides that can be found).
@@ -75,3 +75,15 @@ Having finished with `k=4`, we proceed to `k=5` and repeat the same process, con
 *And what about overfitting?*
 
 First of all, k-mers of any length that appear only once, are considered as noise and get automatically pruned. And, of course, if all k-mers of specific length are pruned, the analysis is terminated at this k-value. So, it’s logical to think that, as k-value increases, k-mers tend to degenerate into the sequences themselves, but in practise, this scenario is terminated prior to happening. For example, in case we have a relatively long k-mer, let’s say ACGACGACTTACG, that appears 3 times in our dataset, if we add an A at the end and the new k-mer is detected only once, the new leaf on the tree gets pruned and the analysis across this path is terminated to the previous long k-mer. And by the way, this k-mer might be considered as a characteristic predictor of these three sequences and classify them together. 
+
+Furthermore, there are two parameters set by the user that definitely play a significant role in the k-mer selection process. The first one is `eval_factor` <img src="https://latex.codecogs.com/svg.latex?\small&space; F"/>  which has a multiplier effect in the comparison of scores. To illustrate, the condition that we check is:
+
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < evaluation_{u} \Rightarrow  \text{ ...}"/> 
+
+The condition in it’s more general form is:
+
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < F \cdot evaluation_{u} \Rightarrow  \text{ ...}"/> 
+
+Intuitively, as `eval_factor` increases, the assessment of k-mers becomes more strict and we end up having fewer long k-mers that appear more times and many k-mers of shorter lengths that have been pruned during the process. 
+
+Additionally, the user can specify the desired `k_max` value, indicating up to which length to examine k-mers, regardless of the previous eval_factor parameter. At this point, we haven’t figured out some automatic way to tune both parameters, but it's definitely a topic for further investigation.
