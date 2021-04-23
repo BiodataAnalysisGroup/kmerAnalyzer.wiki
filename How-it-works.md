@@ -45,3 +45,19 @@ then the particular child is cut off the tree. Once a node is removed, it cannot
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < evaluation_{u} \Rightarrow v \text{ is removed from } T"/> 
 </p>
+
+### Evaluation
+An important part of the proposed algorithm is evaluation.  Every new leaf that is added to the tree is assigned with an evaluation score which represents how useful the k-mer, which is constructed from the related path, is to the whole data set. 
+
+The score for a particular node `n` with a depth `k`, is calculated as:
+
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; evaluation_{n} = \frac{p_{kmer}}{p_{uni}}"/> 
+</p>
+
+where <img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{kmer}"/> represents the probability of finding the specific k-mer, constructed by the path root to node in the dataset, and <img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{uni}"/> is the probability of finding the specific k-mer assuming that all the other k-mers follow the uniform distribution. Given the latter, we have that for the fixed depth `k`:
+
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{uni} = {\frac{1}{4}^k"/> 
+</p>
+
