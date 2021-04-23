@@ -43,7 +43,7 @@ is less than the score of the parent
 then the particular child is cut off the tree. Once a node is removed, it cannot be reconstructed, and the related k-mer stops being investigated in the data set.
 
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < evaluation_{u} \Rightarrow v \text{ is removed from } T"/> 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; \text{if } evaluation_{v} < evaluation_{u} \Rightarrow v \text{ is removed from } T"/> 
 </p>
 
 ### Evaluation
@@ -79,13 +79,13 @@ First of all, k-mers of any length that appear only once, are considered as nois
 Furthermore, there are two parameters set by the user that definitely play a significant role in the k-mer selection process. The first one is `eval_factor` <img src="https://latex.codecogs.com/svg.latex?\small&space; F"/>  which has a multiplier effect in the comparison of scores. To illustrate, the condition that we check is:
 
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < evaluation_{u} \Rightarrow  \text{ ...}"/> 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; \text{if } evaluation_{v} < evaluation_{u} \Rightarrow  \text{ ...}"/> 
 </p>
 
 The condition in it’s more general form is:
 
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; if evaluation_{v} < F \cdot evaluation_{u} \Rightarrow  \text{ ...}"/> 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; \text{if } evaluation_{v} < F \cdot evaluation_{u} \Rightarrow  \text{ ...}"/> 
 </p>
 
 Intuitively, as `eval_factor` increases, the assessment of k-mers becomes more strict and we end up having fewer long k-mers that appear more times and many k-mers of shorter lengths that have been pruned during the process. 
