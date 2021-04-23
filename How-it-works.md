@@ -5,8 +5,7 @@ In order to investigate multiple values of the k parameter and identify a useful
 
 At the beginning of the construction of an evaluation tree, a complete tree is being produced until a depth of four. The main idea of the algorithm is that, for every new k value that is being investigated, new depth nodes are added to the tree that correspond to the k-mers within the dataset, and the procedure is divided into two parts, training and pruning. During the training phase, every node, that corresponds to a k-mer that has been found, is added to the tree and an evaluation method is applied in order to get a metric of how representative each node (and consequently each k-mer) is for the whole data set. During the pruning phase, k-mers with small evaluation scores are being cut off the tree. Taking all these into account, we define a tree structure 
 <img src="https://latex.codecogs.com/svg.latex?\small&space; T" title="\small T" /> 
-as a pair 
-<img src="https://latex.codecogs.com/svg.latex?\small&space; V,E" title="\small V,E" /> 
+as a pair <img src="https://latex.codecogs.com/svg.latex?\small&space; V,E" title="\small V,E" /> 
 where 
 <img src="https://latex.codecogs.com/svg.latex?\small&space; V" title="\small V" /> 
 corresponds to a set of nodes and 
