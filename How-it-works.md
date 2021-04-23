@@ -61,3 +61,9 @@ where <img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{kmer}
 <img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{uni} = {({\frac{1}{4})}^{k}"/> 
 </p>
 
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; p_{kmer}"/> is calculated by counting the number of occurrences of a k-mer `count`  and the whole number of the processed data `examined`. Taking all into account, the evaluation is calculated as follows:
+
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\normalsize&space; evaluation_{n} = {4}^{k} \cdot \frac{counts}{examined}"/> 
+</p>
+
