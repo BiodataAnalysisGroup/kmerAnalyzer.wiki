@@ -9,3 +9,4 @@ The rapid development of Bioinformatics after the first half of the 20th century
 ## Usage
 - For instructions on how to install the project in your local machine, please refer to the [Installation](https://github.com/BiodataAnalysisGroup/kmerAnalyzer/wiki/Installation) page.
 - For detailed explanation concerning inputs, parameters and outputs, please refer to [Examples](https://github.com/BiodataAnalysisGroup/kmerAnalyzer/wiki/Examples) page .
+- For technical information concerning the algorithm, please refer to [How it works](https://github.com/BiodataAnalysisGroup/kmerAnalyzer/wiki/How-it-works) page .
